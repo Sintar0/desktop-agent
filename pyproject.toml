@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "desktop-agent"
+version = "0.1.0"
+description = "Harnais local et minimaliste de pilotage du bureau (accessibilité d'abord, streaming SSE Citron)"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.28.0",
+    "evdev>=1.9.0",
+    "pillow>=11.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+desktop-agent = "desktop_agent.cli:main"
+desktop-agent-mcp = "desktop_agent.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/desktop_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
